@@ -1,0 +1,3369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa - Comandos UNIX Solaris 10 (Módulos 6-15)</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+            button { display: none; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin: 10px 0;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        
+        h2 {
+            color: #2980b9;
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h3 {
+            color: #16a085;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            color: #27ae60;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #c0392b;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 12px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .concept-box {
+            background-color: #e8f4f8;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .practice-box {
+            background-color: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-btn:hover {
+            background-color: #229954;
+        }
+        
+        strong {
+            color: #2c3e50;
+        }
+
+        .example-output {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Guía Completa de Comandos UNIX - Solaris 10</h1>
+            <div class="subtitle">Módulos 6-15: Shell Avanzado, Permisos, Procesos, Archivos y Transferencias</div>
+            <div class="subtitle">Instituto Tecnológico de Pachuca</div>
+            <div class="subtitle">Academia de Ciencias Computacionales</div>
+        </div>
+
+        <!-- ==================== MÓDULO 6 ==================== -->
+        <h2>MÓDULO 6: Uso de Comandos dentro del Shell</h2>
+        
+        <h3>6.1 Metacaracteres del Shell</h3>
+        <div class="concept-box">
+            <p><strong>Crear usuario:</strong> useradd -m -d /export/home/Ruben -s /bin/bash -c "Ruben Santiago" Ruben</p>
+            <p><strong>Crear contraseña:</strong> passwd Ruben</p>
+            <p><strong>Metacaracteres (comodines):</strong> Símbolos especiales que representan patrones de nombres de archivos.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Metacarácter</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">*</span></td>
+                <td>Coincide con cero o más caracteres de cualquier tipo</td>
+                <td><span class="code">$ls tmp*</span> (lista: tmp, tmpa, tmpab, tmp123, etc.)</td>
+            </tr>
+            <tr>
+                <td><span class="code">?</span></td>
+                <td>Coincide con exactamente un carácter</td>
+                <td><span class="code">$ls tmp?</span> (lista: tmpa, tmpb, tmpc)</td>
+            </tr>
+            <tr>
+                <td><span class="code">[]</span></td>
+                <td>Coincide con cualquier carácter dentro de los corchetes</td>
+                <td><span class="code">$ls tmp[a-b]</span> (lista: tmpa, tmpb)</td>
+            </tr>
+            <tr>
+                <td><span class="code">[!]</span></td>
+                <td>Coincide con cualquier carácter que NO esté en los corchetes</td>
+                <td><span class="code">$ls tmp[!a]</span> (lista: tmpb, tmpc, tmp, etc.)</td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos Prácticos con Metacaracteres:</h4>
+            <div class="example-output">$ ls *a           # Archivos que terminan en 'a'
+$ ls tmp?         # tmp seguido de un carácter exactamente
+$ ls tmp[a-b]     # tmp seguido de 'a' o 'b'
+$ ls tmp*[3-5]?   # tmp, cualquier texto, dígito 3-5, un carácter
+$ ls ??           # Archivos de exactamente 2 caracteres
+$ ls tmp??        # tmp seguido de exactamente 2 caracteres
+$ ls *3           # Archivos que terminan en '3'
+$ ls *.*          # Archivos con punto (extensión)</div>
+        </div>
+
+        <h3>6.2 Variables del Shell Bash</h3>
+        <div class="concept-box">
+            <p><strong>Variables de entorno:</strong> Almacenan configuraciones del sistema y del usuario.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">set</span></td>
+                <td>Muestra todas las variables del shell (locales y de entorno)</td>
+                <td><span class="code">$set</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">set | more</span></td>
+                <td>Muestra variables página por página</td>
+                <td><span class="code">$set | more</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">env</span></td>
+                <td>Muestra solo variables de entorno exportadas</td>
+                <td><span class="code">$env</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">echo $VARIABLE</span></td>
+                <td>Muestra el valor de una variable específica</td>
+                <td><span class="code">$echo $HOME</span><br><span class="code">$echo $PATH</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">VARIABLE=valor</span></td>
+                <td>Asigna un valor a una variable</td>
+                <td><span class="code">$EDITOR=vi</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">export VARIABLE</span></td>
+                <td>Exporta variable para que esté disponible en subprocesos</td>
+                <td><span class="code">$export EDITOR</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Variables de Entorno Comunes:</h4>
+            <ul>
+                <li><strong>$HOME</strong> - Directorio home del usuario</li>
+                <li><strong>$PATH</strong> - Rutas donde el shell busca comandos</li>
+                <li><strong>$USER</strong> - Nombre del usuario actual</li>
+                <li><strong>$HOSTNAME</strong> - Nombre del host/servidor</li>
+                <li><strong>$PWD</strong> - Directorio de trabajo actual</li>
+                <li><strong>$SHELL</strong> - Shell actual del usuario</li>
+                <li><strong>$EDITOR</strong> - Editor de texto predeterminado</li>
+            </ul>
+        </div>
+
+        <h3>6.3 Historial de Comandos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">history</span></td>
+                <td>Muestra el historial de comandos ejecutados</td>
+                <td><span class="code">$history</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">more .bash_history</span></td>
+                <td>Muestra el archivo de historial del bash</td>
+                <td><span class="code">$more .bash_history</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">↑ / ↓</span></td>
+                <td>Navega por comandos anteriores/siguientes</td>
+                <td>Teclas de flecha arriba y abajo</td>
+            </tr>
+            <tr>
+                <td><span class="code">!!</span></td>
+                <td>Ejecuta el último comando</td>
+                <td><span class="code">$!!</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">!n</span></td>
+                <td>Ejecuta el comando número n del historial</td>
+                <td><span class="code">$!250</span></td>
+            </tr>
+        </table>
+
+        <h3>6.4 Archivos de Inicialización del Usuario</h3>
+        <div class="concept-box">
+            <p><strong>Archivos de configuración del shell:</strong> Se ejecutan automáticamente al iniciar sesión.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Archivo</th>
+                <th>Función</th>
+                <th>Cuándo se ejecuta</th>
+            </tr>
+            <tr>
+                <td><span class="code">.profile</span></td>
+                <td>Script de configuración principal del usuario</td>
+                <td>Al iniciar sesión (login)</td>
+            </tr>
+            <tr>
+                <td><span class="code">.bashrc</span></td>
+                <td>Configuración específica de Bash shell</td>
+                <td>Al abrir cada nueva terminal Bash</td>
+            </tr>
+            <tr>
+                <td><span class="code">.bash_profile</span></td>
+                <td>Configuración de Bash para login shells</td>
+                <td>Al iniciar sesión con Bash</td>
+            </tr>
+            <tr>
+                <td><span class="code">.bash_logout</span></td>
+                <td>Comandos a ejecutar al cerrar sesión</td>
+                <td>Al salir de Bash</td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Modificar .profile</h4>
+            <ol>
+                <li>Editar archivo: <span class="code">$vi .profile</span></li>
+                <li>Agregar línea con echo: <span class="code">echo "Bienvenido al sistema"</span></li>
+                <li>Agregar comando para ver archivo: <span class="code">cat /etc/motd</span></li>
+                <li>Guardar y salir: <span class="code">:wq</span></li>
+                <li>Recargar configuración: <span class="code">$source .profile</span></li>
+            </ol>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 7 ==================== -->
+        <h2>MÓDULO 7: Uso de Permisos Básicos de Archivos</h2>
+        
+        <h3>7.1 Visualización de Permisos</h3>
+        <div class="concept-box">
+            <p><strong>Sistema de permisos UNIX:</strong> Controla quién puede leer, escribir y ejecutar archivos.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">ls -l</span></td>
+                <td>Muestra permisos de archivos y directorios</td>
+                <td><span class="code">$ls -l</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Interpretación de Permisos (ls -l):</h4>
+            <div class="example-output">-rwxr-xr--  1  user  group  1024  Nov 12 10:30  filename
+│││││││││││
+│││││││││││
+│││└┬┘└┬┘└┬┘
+│││ │  │  └─── Permisos para Otros (other)
+│││ │  └────── Permisos para Grupo (group)  
+│││ └───────── Permisos para Usuario/Dueño (user/owner)
+││└─────────── Tipo de archivo (- archivo, d directorio, l link)
+│└──────────── Primera posición
+└───────────── Indica tipo</div>
+
+            <p><strong>Significado de cada letra:</strong></p>
+            <ul>
+                <li><strong>r</strong> (read) = Lectura - Ver contenido del archivo o listar directorio</li>
+                <li><strong>w</strong> (write) = Escritura - Modificar archivo o crear/eliminar en directorio</li>
+                <li><strong>x</strong> (execute) = Ejecución - Ejecutar archivo o acceder a directorio</li>
+                <li><strong>-</strong> = Sin permiso en esa posición</li>
+            </ul>
+        </div>
+
+        <h3>7.2 Categorías de Usuarios</h3>
+        <table>
+            <tr>
+                <th>Categoría</th>
+                <th>Símbolo</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><strong>Usuario/Dueño</strong></td>
+                <td><span class="code">u</span></td>
+                <td>Propietario del archivo</td>
+            </tr>
+            <tr>
+                <td><strong>Grupo</strong></td>
+                <td><span class="code">g</span></td>
+                <td>Miembros del grupo asignado al archivo</td>
+            </tr>
+            <tr>
+                <td><strong>Otros</strong></td>
+                <td><span class="code">o</span></td>
+                <td>Todos los demás usuarios del sistema</td>
+            </tr>
+            <tr>
+                <td><strong>Todos</strong></td>
+                <td><span class="code">a</span></td>
+                <td>Usuario, grupo y otros (all)</td>
+            </tr>
+        </table>
+
+        <h3>7.3 Cambiar Permisos: Modo Simbólico</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">chmod [quien][+/-][permiso] archivo</span></td>
+                <td>Cambia permisos usando símbolos</td>
+                <td><span class="code">$chmod u+x script1</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Operadores Simbólicos:</h4>
+            <ul>
+                <li><strong>+</strong> Agregar permiso</li>
+                <li><strong>-</strong> Quitar permiso</li>
+                <li><strong>=</strong> Establecer permiso exacto (reemplaza todos)</li>
+            </ul>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos de Modo Simbólico:</h4>
+            <div class="example-output">$ chmod u+x myrights    # Usuario: agregar ejecución
+$ chmod g-w myrights    # Grupo: quitar escritura
+$ chmod o+r myrights    # Otros: agregar lectura
+$ chmod a+x script1     # Todos: agregar ejecución
+$ chmod u+rwx archivo   # Usuario: lectura, escritura, ejecución
+$ chmod go-rwx archivo  # Grupo y otros: quitar todos los permisos
+$ chmod u=rw archivo    # Usuario: solo lectura y escritura (quita x)
+$ chmod u-x mynewdir    # Usuario: quitar ejecución del directorio</div>
+        </div>
+
+        <h3>7.4 Cambiar Permisos: Modo Numérico (Octal)</h3>
+        <div class="concept-box">
+            <p><strong>Sistema octal:</strong> Cada permiso tiene un valor numérico que se suma.</p>
+            
+            <table style="width:100%; margin-top:10px;">
+                <tr>
+                    <th>Permiso</th>
+                    <th>Valor</th>
+                    <th>Binario</th>
+                </tr>
+                <tr>
+                    <td>r (lectura)</td>
+                    <td>4</td>
+                    <td>100</td>
+                </tr>
+                <tr>
+                    <td>w (escritura)</td>
+                    <td>2</td>
+                    <td>010</td>
+                </tr>
+                <tr>
+                    <td>x (ejecución)</td>
+                    <td>1</td>
+                    <td>001</td>
+                </tr>
+                <tr>
+                    <td>Sin permiso</td>
+                    <td>0</td>
+                    <td>000</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="concept-box">
+            <h4>Combinaciones Comunes:</h4>
+            <table style="width:100%; margin-top:10px; font-size:13px;">
+                <tr>
+                    <th>Número</th>
+                    <th>Permisos</th>
+                    <th>Significado</th>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>rwx</td>
+                    <td>Lectura, escritura y ejecución (4+2+1)</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>rw-</td>
+                    <td>Lectura y escritura (4+2)</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>r-x</td>
+                    <td>Lectura y ejecución (4+1)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>r--</td>
+                    <td>Solo lectura</td>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td>---</td>
+                    <td>Sin permisos</td>
+                </tr>
+            </table>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">chmod [nnn] archivo</span></td>
+                <td>Cambia permisos usando números (usuario-grupo-otros)</td>
+                <td><span class="code">$chmod 755 script1</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos Comunes de Permisos Numéricos:</h4>
+            <div class="example-output">$ chmod 755 script.sh   # rwxr-xr-x (Usuario: todo, Grupo/Otros: leer/ejecutar)
+$ chmod 644 archivo.txt # rw-r--r-- (Usuario: leer/escribir, Grupo/Otros: solo leer)
+$ chmod 600 privado.txt # rw------- (Solo usuario puede leer/escribir)
+$ chmod 777 publico     # rwxrwxrwx (Todos tienen todos los permisos) ⚠️ PELIGROSO
+$ chmod 700 secreto     # rwx------ (Solo usuario tiene todos los permisos)
+$ chmod 544 myrights    # r-xr--r-- (Usuario: leer/ejecutar, Grupo/Otros: leer)</div>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Advertencias sobre Permisos:</strong><br>
+            • <strong>chmod 777</strong> es extremadamente peligroso - da todos los permisos a todos<br>
+            • Sin permiso de lectura (r) no puede ver el contenido del archivo<br>
+            • Sin permiso de escritura (w) no puede modificar el archivo<br>
+            • Sin permiso de ejecución (x) en directorios no puede acceder a ellos<br>
+            • Los permisos de directorio son críticos: x permite "entrar" al directorio
+        </div>
+
+        <h3>7.5 Permisos Predeterminados (umask)</h3>
+        <div class="concept-box">
+            <p><strong>umask:</strong> Define los permisos predeterminados que se aplicarán a nuevos archivos y directorios.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">umask</span></td>
+                <td>Muestra el valor umask actual</td>
+                <td><span class="code">$umask</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">umask [valor]</span></td>
+                <td>Establece nuevo valor umask (solo root puede cambiar permanentemente)</td>
+                <td><span class="code">$umask 022</span></td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <strong>Cálculo de permisos con umask:</strong><br>
+            • Para archivos: 666 - umask = permisos finales<br>
+            • Para directorios: 777 - umask = permisos finales<br>
+            • Ejemplo: umask 022 → Archivos: 644 (rw-r--r--), Directorios: 755 (rwxr-xr-x)
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 9 ==================== -->
+        <h2>MÓDULO 9: Búsqueda de Archivos y Directorios</h2>
+        
+        <h3>9.1 Búsqueda de Contenido en Archivos: grep</h3>
+        <div class="concept-box">
+            <p><strong>grep (Global Regular Expression Print):</strong> Busca patrones de texto dentro de archivos.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">grep "texto" archivo</span></td>
+                <td>Busca "texto" en el archivo especificado</td>
+                <td><span class="code">$grep Hernandez /etc/passwd</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep "texto con espacios" archivo</span></td>
+                <td>Busca frases con espacios (usar comillas)</td>
+                <td><span class="code">$grep "Hernandez Perez" /etc/passwd</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -i "texto" archivo</span></td>
+                <td>Búsqueda sin distinguir mayúsculas/minúsculas (ignore case)</td>
+                <td><span class="code">$grep -i path setfile</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -w "palabra" archivo</span></td>
+                <td>Busca palabra completa (word), no subcadenas</td>
+                <td><span class="code">$grep -w path setfile</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -iw "palabra" archivo</span></td>
+                <td>Combina opciones: palabra completa sin distinguir mayúsculas</td>
+                <td><span class="code">$grep -iw path setfile</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -n "texto" archivo</span></td>
+                <td>Muestra números de línea donde aparece el texto</td>
+                <td><span class="code">$grep -n error logfile</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -v "texto" archivo</span></td>
+                <td>Muestra líneas que NO contienen el texto (invert match)</td>
+                <td><span class="code">$grep -v "#" config.txt</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -c "texto" archivo</span></td>
+                <td>Cuenta cuántas líneas contienen el texto</td>
+                <td><span class="code">$grep -c error logfile</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep "^texto" archivo</span></td>
+                <td>Busca líneas que COMIENZAN con "texto"</td>
+                <td><span class="code">$grep ^04 /etc/passwd</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">grep "texto$" archivo</span></td>
+                <td>Busca líneas que TERMINAN con "texto"</td>
+                <td><span class="code">$grep bash$ /etc/passwd</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos con Pipes (|):</h4>
+            <div class="example-output">$ set | grep -i path       # Busca PATH en variables del sistema
+$ set | grep -w path       # Busca la palabra exacta "path"
+$ grep Hernandez /etc/passwd | grep -i perez
+$ ps -ef | grep java       # Busca procesos de Java
+$ cat archivo.txt | grep error | grep -v warning</div>
+        </div>
+
+        <h3>9.2 Búsqueda de Archivos y Directorios: find</h3>
+        <div class="concept-box">
+            <p><strong>find:</strong> Busca archivos y directorios en el sistema de archivos basándose en criterios específicos.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -name "nombre"</span></td>
+                <td>Busca por nombre exacto (distingue mayúsculas)</td>
+                <td><span class="code">$find . -name tmpa*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -iname "nombre"</span></td>
+                <td>Busca por nombre sin distinguir mayúsculas</td>
+                <td><span class="code">$find /etc -iname "HOSTS"</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -type f</span></td>
+                <td>Busca solo archivos regulares</td>
+                <td><span class="code">$find . -type f</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -type d</span></td>
+                <td>Busca solo directorios</td>
+                <td><span class="code">$find /home -type d</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -type l</span></td>
+                <td>Busca solo enlaces simbólicos</td>
+                <td><span class="code">$find /bin -type l</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -inum [número]</span></td>
+                <td>Busca por número de i-nodo</td>
+                <td><span class="code">$find . -inum 1032</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -size [n]</span></td>
+                <td>Busca por tamaño (c=bytes, k=KB, M=MB)</td>
+                <td><span class="code">$find . -size +10M</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -mtime [n]</span></td>
+                <td>Busca por fecha de modificación (días)</td>
+                <td><span class="code">$find . -mtime -7</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] -user [usuario]</span></td>
+                <td>Busca archivos de un usuario específico</td>
+                <td><span class="code">$find /home -user roberto</span></td>
+            </tr>
+        </table>
+
+        <h3>9.3 Ejecutar Comandos con find</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] [criterio] -exec [comando] {} \;</span></td>
+                <td>Ejecuta un comando sobre cada resultado encontrado</td>
+                <td><span class="code">$find /etc -name ftphosts -exec ls -l {} \;</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">find [ruta] [criterio] -exec [comando] {} \;</span></td>
+                <td>{} se reemplaza con el nombre del archivo encontrado</td>
+                <td><span class="code">$find . -inum 1032 -exec cat {} \;</span></td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <strong>Sintaxis del -exec:</strong><br>
+            • <strong>{}</strong> representa el archivo encontrado<br>
+            • <strong>\;</strong> indica el final del comando (el backslash escapa el punto y coma)<br>
+            • El comando se ejecuta una vez por cada archivo encontrado
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos Prácticos con find:</h4>
+            <div class="example-output">$ find . -name tmpa*                    # Busca en directorio actual
+$ find /etc -name ftphosts              # Busca en /etc
+$ find /etc -name ftphosts -exec ls -l {} \;  # Busca y muestra detalles
+$ find . -inum 1032 -exec cat {} \;     # Busca por i-nodo y muestra contenido
+$ find . -type f -name "*.txt"          # Todos los archivos .txt
+$ find /home -type d -name "tmp"        # Todos los directorios llamados tmp
+$ find . -size +100M                     # Archivos mayores a 100MB
+$ find . -mtime -7                       # Modificados en últimos 7 días
+$ find . -name "*.log" -exec rm {} \;   # Elimina todos los .log (⚠️ cuidado)</div>
+        </div>
+
+        <h3>9.4 Búsqueda de Hard Links con find</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Crear y buscar hard links por i-nodo</h4>
+            <div class="example-output">$ echo "This is for testing find command with -inum option" > testfind
+$ ln testfind testfind.lnk              # Crear hard link
+$ ln testfind.lnk testfind.link         # Crear otro hard link
+$ ls -li                                 # Ver números de i-nodo
+$ find . -inum 1032 -exec cat {} \;     # Buscar todos los hard links</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 10 ==================== -->
+        <h2>MÓDULO 10: Control Básico de Procesos</h2>
+        
+        <h3>10.1 Conceptos de Procesos en Solaris OS</h3>
+        <div class="concept-box">
+            <p><strong>Proceso:</strong> Instancia en ejecución de un programa. Cada proceso tiene:</p>
+            <ul>
+                <li><strong>PID (Process ID):</strong> Identificador único del proceso</li>
+                <li><strong>PPID (Parent Process ID):</strong> ID del proceso padre</li>
+                <li><strong>Usuario:</strong> Propietario del proceso</li>
+                <li><strong>Estado:</strong> Running, Sleeping, Stopped, Zombie</li>
+                <li><strong>Prioridad:</strong> Importancia relativa del proceso</li>
+            </ul>
+        </div>
+
+        <h3>10.2 Visualización de Procesos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">ps</span></td>
+                <td>Muestra procesos del usuario actual en la terminal actual</td>
+                <td><span class="code">$ps</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ps -ef</span></td>
+                <td>Muestra TODOS los procesos del sistema con detalles completos</td>
+                <td><span class="code">$ps -ef</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ps -ef | grep [proceso]</span></td>
+                <td>Busca procesos específicos</td>
+                <td><span class="code">$ps -ef | grep java</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ps -u [usuario]</span></td>
+                <td>Muestra procesos de un usuario específico</td>
+                <td><span class="code">$ps -u roberto</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">prstat</span></td>
+                <td>Monitoreo interactivo de procesos en tiempo real (similar a top)</td>
+                <td><span class="code">$prstat</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Interpretación de la salida de ps -ef:</h4>
+            <div class="example-output">UID   PID  PPID  C  STIME  TTY      TIME   CMD
+root  123  1     0  10:30  ?        00:00:05 /usr/sbin/sshd
+user  456  123   0  10:35  pts/1    00:00:01 bash</div>
+            
+            <ul>
+                <li><strong>UID:</strong> Usuario propietario del proceso</li>
+                <li><strong>PID:</strong> ID del proceso</li>
+                <li><strong>PPID:</strong> ID del proceso padre</li>
+                <li><strong>C:</strong> Uso de CPU</li>
+                <li><strong>STIME:</strong> Hora de inicio del proceso</li>
+                <li><strong>TTY:</strong> Terminal asociada (? = sin terminal)</li>
+                <li><strong>TIME:</strong> Tiempo de CPU consumido</li>
+                <li><strong>CMD:</strong> Comando ejecutado</li>
+            </ul>
+        </div>
+
+        <h3>10.3 Ejecución de Procesos en Background</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">[comando] &</span></td>
+                <td>Ejecuta proceso en segundo plano (background)</td>
+                <td><span class="code">$sleep 60&</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">jobs</span></td>
+                <td>Lista trabajos en background de la sesión actual</td>
+                <td><span class="code">$jobs</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">fg %[n]</span></td>
+                <td>Trae un trabajo al foreground (primer plano)</td>
+                <td><span class="code">$fg %1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">bg %[n]</span></td>
+                <td>Continúa un trabajo detenido en background</td>
+                <td><span class="code">$bg %1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+Z</span></td>
+                <td>Suspende (detiene) el proceso actual</td>
+                <td>Presionar Ctrl+Z</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+C</span></td>
+                <td>Termina (mata) el proceso actual</td>
+                <td>Presionar Ctrl+C</td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Crear y gestionar procesos</h4>
+            <div class="example-output">$ sleep 6                # Espera 6 segundos (foreground)
+$ sleep 60&              # Espera 60 segundos (background)
+[1] 1234                 # Job 1, PID 1234
+$ sleep 60&              # Otro proceso en background
+[2] 1235
+$ sleep 60&              # Otro más
+[3] 1236
+$ jobs                   # Ver trabajos activos
+[1]   Running   sleep 60&
+[2]-  Running   sleep 60&
+[3]+  Running   sleep 60&
+$ bash                   # Iniciar nuevo shell
+$ bash                   # Otro shell
+$ ps                     # Ver procesos de esta terminal
+$ exit                   # Salir del shell
+$ exit                   # Salir del otro shell</div>
+        </div>
+
+        <h3>10.4 Búsqueda de Procesos Específicos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">pgrep [nombre]</span></td>
+                <td>Busca procesos por nombre y devuelve PIDs</td>
+                <td><span class="code">$pgrep Xsun</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pgrep -l [nombre]</span></td>
+                <td>Busca y muestra PID con nombre del proceso</td>
+                <td><span class="code">$pgrep -l Xsun</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pgrep -fl [nombre]</span></td>
+                <td>Busca y muestra línea completa del comando</td>
+                <td><span class="code">$pgrep -fl Xsession</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pgrep -u [usuario]</span></td>
+                <td>Busca procesos de un usuario específico</td>
+                <td><span class="code">$pgrep -u roberto</span></td>
+            </tr>
+        </table>
+
+        <h3>10.5 Envío de Señales a Procesos</h3>
+        <div class="concept-box">
+            <p><strong>Señales:</strong> Mensajes enviados a procesos para controlar su comportamiento.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">kill [PID]</span></td>
+                <td>Envía señal TERM (terminar) al proceso (solicita terminación)</td>
+                <td><span class="code">$kill 1020</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">kill -9 [PID]</span></td>
+                <td>Envía señal KILL (forzar terminación inmediata)</td>
+                <td><span class="code">$kill -9 1020</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">kill -15 [PID]</span></td>
+                <td>Envía señal TERM (terminación limpia, por defecto)</td>
+                <td><span class="code">$kill -15 1020</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">killall [nombre]</span></td>
+                <td>Termina todos los procesos con ese nombre</td>
+                <td><span class="code">$killall sleep</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pkill [nombre]</span></td>
+                <td>Busca y termina procesos por nombre</td>
+                <td><span class="code">$pkill sleep</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pkill -u [usuario]</span></td>
+                <td>Termina procesos de un usuario específico</td>
+                <td><span class="code">$pkill -u roberto</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Señales Comunes:</h4>
+            <table style="width:100%; margin-top:10px;">
+                <tr>
+                    <th>Señal</th>
+                    <th>Número</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td>TERM</td>
+                    <td>15</td>
+                    <td>Terminación ordenada (permite limpieza)</td>
+                </tr>
+                <tr>
+                    <td>KILL</td>
+                    <td>9</td>
+                    <td>Terminación forzada (no permite limpieza)</td>
+                </tr>
+                <tr>
+                    <td>HUP</td>
+                    <td>1</td>
+                    <td>Reiniciar (hangup)</td>
+                </tr>
+                <tr>
+                    <td>INT</td>
+                    <td>2</td>
+                    <td>Interrupción (Ctrl+C)</td>
+                </tr>
+                <tr>
+                    <td>STOP</td>
+                    <td>19</td>
+                    <td>Pausar proceso</td>
+                </tr>
+                <tr>
+                    <td>CONT</td>
+                    <td>18</td>
+                    <td>Continuar proceso pausado</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Advertencias sobre kill:</strong><br>
+            • Solo puede terminar procesos que le pertenecen (excepto root)<br>
+            • <span class="code">kill -9</span> debe ser último recurso (no permite limpieza)<br>
+            • Siempre use <span class="code">kill</span> (sin -9) primero para terminación ordenada<br>
+            • No puede terminar procesos de otros usuarios sin privilegios de root<br>
+            • Verificar el PID antes de ejecutar kill para no terminar proceso equivocado
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo Práctico:</h4>
+            <div class="example-output">$ sleep 60&
+[1] 1020
+$ ps
+  PID TTY      TIME CMD
+ 1020 pts/1    00:00:00 sleep
+ 1015 pts/1    00:00:01 bash
+$ kill 1030              # Error: no existe o no es nuestro
+$ kill 1020              # Termina el sleep
+[1]+  Terminated         sleep 60
+$ pkill sleep            # Termina todos los procesos sleep</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 11 ==================== -->
+        <h2>MÓDULO 11: Funcionalidad Avanzada del Shell</h2>
+        
+        <h3>11.1 Gestión de Trabajos (Jobs) en Bash</h3>
+        <div class="concept-box">
+            <p><strong>Job (Trabajo):</strong> Comando o conjunto de comandos ejecutándose en una sesión de shell.</p>
+            <ul>
+                <li><strong>Foreground job:</strong> Bloquea el terminal hasta completarse</li>
+                <li><strong>Background job:</strong> Se ejecuta sin bloquear el terminal</li>
+            </ul>
+        </div>
+
+        <h3>11.2 Programación de Trabajos con at</h3>
+        <div class="concept-box">
+            <p><strong>at:</strong> Permite programar comandos para ejecutarse una sola vez en un momento específico futuro.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">at [hora]</span></td>
+                <td>Programa trabajo para hora específica (HH:MM)</td>
+                <td><span class="code">$at 12:03</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">at now + [n] minutes</span></td>
+                <td>Programa trabajo en n minutos</td>
+                <td><span class="code">$at now + 30 minutes</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">at now + [n] hours</span></td>
+                <td>Programa trabajo en n horas</td>
+                <td><span class="code">$at now + 2 hours</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">at tomorrow</span></td>
+                <td>Programa trabajo para mañana a la misma hora</td>
+                <td><span class="code">$at tomorrow</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">atq</span></td>
+                <td>Lista trabajos programados (at queue)</td>
+                <td><span class="code">$atq</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">atrm [job_id]</span></td>
+                <td>Elimina trabajo programado</td>
+                <td><span class="code">$atrm 5</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Programar trabajo con at</h4>
+            <div class="example-output">$ echo $EDITOR              # Verificar editor configurado
+vi
+$ tty                       # Verificar número de terminal
+/dev/pts/4
+$ date                      # Verificar hora actual
+Thu Aug 2 12:01:20 CDT 2007
+$ at 12:03                  # Programar para las 12:03
+at> echo "This is my job running very good" > /dev/pts/4
+at> <EOT>                   # Presionar Ctrl+D
+job 5 at Thu Aug 2 12:03:00 2007
+$ atq                       # Ver trabajos programados
+5     Thu Aug 2 12:03:00 2007 a roberto</div>
+            
+            <p><strong>Resultado:</strong> A las 12:03, el mensaje aparece en la terminal /dev/pts/4</p>
+        </div>
+
+        <div class="note">
+            <strong>Preparación para usar at:</strong><br>
+            1. Verificar variable EDITOR: <span class="code">$echo $EDITOR</span><br>
+            2. Si no está definida: <span class="code">$EDITOR=vi</span><br>
+            3. Exportar la variable: <span class="code">$export EDITOR</span><br>
+            4. Verificar terminal: <span class="code">$tty</span><br>
+            5. Programar el trabajo redirigiendo a su terminal
+        </div>
+
+        <h3>11.3 Alias en Bash Shell</h3>
+        <div class="concept-box">
+            <p><strong>Alias:</strong> Nombre alternativo para un comando o secuencia de comandos. Simplifica comandos complejos o largos.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">alias</span></td>
+                <td>Muestra todos los alias definidos</td>
+                <td><span class="code">$alias</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">alias nombre='comando'</span></td>
+                <td>Crea un nuevo alias</td>
+                <td><span class="code">$alias dir='ls -la'</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">unalias nombre</span></td>
+                <td>Elimina un alias específico</td>
+                <td><span class="code">$unalias dir</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">unalias -a</span></td>
+                <td>Elimina todos los alias</td>
+                <td><span class="code">$unalias -a</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos de Alias Útiles:</h4>
+            <div class="example-output">$ alias                              # Ver alias actuales
+$ alias dir='ls -la'                 # Listar con detalles
+$ alias rename='mv'                  # Renombrar es más intuitivo
+$ alias thisuser='grep rhp /etc/passwd'  # Comando personalizado
+$ alias ll='ls -lh'                  # Tamaños en formato humano
+$ alias la='ls -lha'                 # Todo con detalles
+$ alias ..='cd ..'                   # Subir directorio
+$ alias ...='cd ../..'               # Subir dos niveles
+$ alias h='history'                  # Ver historial
+$ alias c='clear'                    # Limpiar pantalla
+
+# Usar los alias
+$ dir                                # Ejecuta ls -la
+$ dir /                              # Ejecuta ls -la /
+$ dir /etc                           # Ejecuta ls -la /etc
+$ touch onefile
+$ rename onefile one.file            # Ejecuta mv onefile one.file
+$ thisuser                           # Ejecuta grep rhp /etc/passwd
+
+# Eliminar alias
+$ unalias dir                        # Elimina alias dir
+$ alias                              # Verificar que no existe
+$ unalias -a                         # Eliminar todos</div>
+        </div>
+
+        <div class="note">
+            <strong>Permanencia de Alias:</strong><br>
+            • Los alias creados en línea de comandos son temporales (duran solo la sesión)<br>
+            • Para hacerlos permanentes, agrégalos a <span class="code">.profile</span> o <span class="code">.bashrc</span><br>
+            • Ejemplo en .bashrc: <span class="code">alias ll='ls -lh'</span><br>
+            • Recargar configuración: <span class="code">$source ~/.bashrc</span>
+        </div>
+
+        <h3>11.4 Funciones en Bash Shell</h3>
+        <div class="concept-box">
+            <p><strong>Funciones:</strong> Bloques de código reutilizables que agrupan comandos bajo un nombre.</p>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Sintaxis de Funciones:</h4>
+            <div class="example-output"># Definir función
+nombre_funcion()
+{
+    comando1
+    comando2
+    ...
+}
+
+# Llamar función
+nombre_funcion</div>
+        </div>
+
+        <div class="note">
+            Las funciones se verán con más detalle en el Módulo 12 (Shell Scripts)
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 12 ==================== -->
+        <h2>MÓDULO 12: Lectura de Shell Scripts</h2>
+        
+        <h3>12.1 Conceptos Básicos de Shell Scripts</h3>
+        <div class="concept-box">
+            <p><strong>Shell Script:</strong> Archivo de texto con una serie de comandos que se ejecutan secuencialmente.</p>
+            
+            <p><strong>Estructura básica de un script:</strong></p>
+            <ul>
+                <li><strong>Línea 1:</strong> Shebang (#!) - Indica el shell a usar</li>
+                <li><strong>Línea 2-6:</strong> Comentarios de documentación</li>
+                <li><strong>Resto:</strong> Comandos y lógica del script</li>
+            </ul>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Plantilla de Script Básico:</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/nombre_script
+#
+# Copyright 2007 by Instituto Tecnológico de Pachuca
+#
+# Descripción breve del script
+#
+# ident "@(#)nombre_script 1.0 fecha autor"
+
+# Aquí van los comandos
+comando1
+comando2</div>
+        </div>
+
+        <h3>12.2 Ejecución de Scripts</h3>
+        <table>
+            <tr>
+                <th>Método</th>
+                <th>Comando</th>
+                <th>Requisitos</th>
+            </tr>
+            <tr>
+                <td>Ejecución directa</td>
+                <td><span class="code">./script1</span></td>
+                <td>Necesita permiso de ejecución (<span class="code">chmod u+x</span>)</td>
+            </tr>
+            <tr>
+                <td>Con bash explícito</td>
+                <td><span class="code">bash script1</span></td>
+                <td>No necesita permiso de ejecución</td>
+            </tr>
+            <tr>
+                <td>Con sh</td>
+                <td><span class="code">sh script1</span></td>
+                <td>No necesita permiso de ejecución</td>
+            </tr>
+        </table>
+
+        <h3>12.3 Script Básico (script1)</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo 1: Comandos Simples</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/script1
+#
+# First example of a shell script.
+# It executes simple commands.
+#
+# ident "@(#)script1 1.0 9/8/2007 Roberto H.P."
+
+date "+%r"
+cat phrase</div>
+
+            <p><strong>Uso:</strong></p>
+            <div class="example-output">$ chmod u+x script1
+$ ./script1
+09:50:20 AM
+Contenido del archivo phrase...</div>
+        </div>
+
+        <h3>12.4 Scripts con Entrada del Usuario (script2)</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo 2: Lectura de Entrada con if</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/script2
+#
+# Show messages and if the user decides, shows the contents of a file.
+#
+# ident "@(#)script2 1.0 9/8/2007 Roberto H.P."
+
+clear
+echo
+echo "Welcome Roberto H.P. to Solaris 10"
+echo
+echo -n "You begin your session at "
+date "+%r"
+echo -n "Do you wish to see the today's phrase? (y/n)"
+read wish
+if [ "$wish" = "y" ]; then
+    cat phrase
+fi</div>
+        </div>
+
+        <div class="concept-box">
+            <h4>Comandos importantes:</h4>
+            <ul>
+                <li><strong>echo:</strong> Imprime mensaje en pantalla</li>
+                <li><strong>echo -n:</strong> Imprime sin salto de línea al final</li>
+                <li><strong>read variable:</strong> Lee entrada del usuario y la guarda en variable</li>
+                <li><strong>if [ condición ]; then ... fi:</strong> Estructura condicional</li>
+            </ul>
+        </div>
+
+        <h3>12.5 Comando test y Estructuras Condicionales</h3>
+        <div class="concept-box">
+            <p><strong>Formas de evaluar condiciones:</strong></p>
+            <ul>
+                <li><span class="code">[ condición ]</span> - Sintaxis con corchetes (más común)</li>
+                <li><span class="code">test condición</span> - Comando test explícito</li>
+            </ul>
+            <p>Ambas formas son equivalentes</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Operador</th>
+                <th>Descripción</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">=</span></td>
+                <td>Igual (para cadenas de texto)</td>
+                <td><span class="code">[ "$a" = "$b" ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">!=</span></td>
+                <td>Diferente (para cadenas)</td>
+                <td><span class="code">[ "$a" != "$b" ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-eq</span></td>
+                <td>Igual (para números)</td>
+                <td><span class="code">[ $num -eq 5 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-ne</span></td>
+                <td>No igual (para números)</td>
+                <td><span class="code">[ $num -ne 5 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-lt</span></td>
+                <td>Menor que (less than)</td>
+                <td><span class="code">[ $num -lt 10 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-gt</span></td>
+                <td>Mayor que (greater than)</td>
+                <td><span class="code">[ $num -gt 10 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-le</span></td>
+                <td>Menor o igual (less or equal)</td>
+                <td><span class="code">[ $num -le 10 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-ge</span></td>
+                <td>Mayor o igual (greater or equal)</td>
+                <td><span class="code">[ $num -ge 10 ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-f</span></td>
+                <td>El archivo existe y es regular</td>
+                <td><span class="code">[ -f archivo ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-d</span></td>
+                <td>El directorio existe</td>
+                <td><span class="code">[ -d /tmp ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-r</span></td>
+                <td>El archivo tiene permiso de lectura</td>
+                <td><span class="code">[ -r archivo ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-w</span></td>
+                <td>El archivo tiene permiso de escritura</td>
+                <td><span class="code">[ -w archivo ]</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">-x</span></td>
+                <td>El archivo tiene permiso de ejecución</td>
+                <td><span class="code">[ -x script ]</span></td>
+            </tr>
+        </table>
+
+        <h3>12.6 Scripts con Variables de Entorno (script3)</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo 3: Uso de Variables de Entorno</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/script3
+#
+# Use environment variables.
+#
+# ident "@(#)script3 1.0 9/8/2007 Roberto H.P."
+
+clear
+echo
+echo "Welcome Roberto H.P. to Solaris 10"
+echo
+echo "Your are connected to $HOSTNAME host"
+echo
+echo "Your home is $HOME"
+echo
+echo -n "You begin your session at "
+date "+%r"
+echo -n "Do you wish to see the today's phrase? (y/n)"
+read wish
+if [ "$wish" = "y" ]; then
+    cat phrase
+fi</div>
+        </div>
+
+        <h3>12.7 Scripts con Funciones (script4)</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo 4: Definición y Uso de Funciones</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/script4
+#
+# Use functions.
+#
+# ident "@(#)script4 1.0 9/8/2007 Roberto H.P."
+
+# Press any key to continue.
+Enter()
+{
+    echo
+    echo -n "Press any key to continue ..."
+    read enter
+}
+
+# Press key "y" to continue.
+Entery()
+{
+    echo -n "Do you wish to see the today's phrase? (y/n)"
+    read wish
+}
+
+# Main shell script
+clear
+echo
+echo "Welcome Roberto H.P. to Solaris 10"
+echo
+echo "Your are connected to $HOSTNAME host"
+Enter
+echo "Your home is $HOME"
+Enter
+echo -n "You begin your session at "
+date "+%r"
+Entery
+if [ "$wish" = "y" ]; then
+    cat phrase
+fi</div>
+        </div>
+
+        <div class="concept-box">
+            <h4>Ventajas de las Funciones:</h4>
+            <ul>
+                <li>Reutilización de código</li>
+                <li>Mejor organización y legibilidad</li>
+                <li>Facilita el mantenimiento</li>
+                <li>Modularización del código</li>
+            </ul>
+        </div>
+
+        <h3>12.8 Scripts con Argumentos y case (script5)</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo 5: Argumentos y Estructura case</h4>
+            <div class="example-output">#!/bin/bash
+#
+# ~/script5
+#
+# Use of arguments. It also uses the case structure.
+# It can be run as "./script5" or "./script5 none" or "./script5 all".
+#
+# ident "@(#)script5 1.0 9/8/2007 Roberto H.P."
+
+# Press any key to continue.
+Enter()
+{
+    echo
+    echo -n "Press any key to continue ..."
+    read enter
+}
+
+# Press key "y" to continue.
+Entery()
+{
+    echo -n "Do you wish to see the today's phrase? (y/n)"
+    read wish
+}
+
+# Main shell script
+case "$1" in
+'all')
+    clear
+    echo
+    echo "Welcome Roberto H.P. to Solaris 10"
+    echo
+    echo "Your are connected to $HOSTNAME host"
+    Enter
+    echo "Your home is $HOME"
+    Enter
+    echo -n "You begin your session at "
+    date "+%r"
+    Entery
+    if [ "$wish" = "y" ]; then
+        cat phrase
+    fi
+    ;;
+'none')
+    clear
+    ;;
+*)
+    echo "Usage: $0 { all | none }"
+    exit 1
+    ;;
+esac
+exit 0</div>
+        </div>
+
+        <div class="concept-box">
+            <h4>Variables Especiales de Argumentos:</h4>
+            <table style="width:100%; margin-top:10px;">
+                <tr>
+                    <th>Variable</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><span class="code">$0</span></td>
+                    <td>Nombre del script</td>
+                </tr>
+                <tr>
+                    <td><span class="code">$1, $2, ... $9</span></td>
+                    <td>Argumentos posicionales (primero, segundo, etc.)</td>
+                </tr>
+                <tr>
+                    <td><span class="code">$#</span></td>
+                    <td>Número de argumentos</td>
+                </tr>
+                <tr>
+                    <td><span class="code">$@</span></td>
+                    <td>Todos los argumentos como lista</td>
+                </tr>
+                <tr>
+                    <td><span class="code">$*</span></td>
+                    <td>Todos los argumentos como cadena</td>
+                </tr>
+                <tr>
+                    <td><span class="code">$?</span></td>
+                    <td>Código de salida del último comando</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>12.9 Estructura case</h3>
+        <div class="concept-box">
+            <p><strong>Sintaxis del case:</strong></p>
+            <div class="example-output">case $variable in
+patron1)
+    comandos
+    ;;
+patron2)
+    comandos
+    ;;
+*)
+    comandos_por_defecto
+    ;;
+esac</div>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Uso del script5:</h4>
+            <div class="example-output">$ chmod u+x script5
+$ ./script5
+Usage: ./script5 { all | none }
+$ ./script5 all
+# Ejecuta toda la funcionalidad
+$ ./script5 none
+# Solo limpia la pantalla</div>
+        </div>
+
+        <div class="note">
+            <strong>Comparación con script de sistema:</strong><br>
+            El script <span class="code">/etc/rc3.d/S81volmgt</span> usa la misma estructura case para gestionar servicios del sistema con opciones 'start' y 'stop'.
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 13 ==================== -->
+        <h2>MÓDULO 13: Creación de Archivos</h2>
+        
+        <h3>13.1 Conceptos de Archivos Comprimidos</h3>
+        <div class="concept-box">
+            <p><strong>Archivo (Archive File):</strong> Archivo que contiene otros archivos y directorios, permitiendo gestionar múltiples archivos como uno solo.</p>
+            
+            <p><strong>Ventajas:</strong></p>
+            <ul>
+                <li>Organiza múltiples archivos en uno</li>
+                <li>Facilita transferencias</li>
+                <li>Ahorra espacio (cuando se combina con compresión)</li>
+                <li>Mantiene permisos y estructura de directorios</li>
+            </ul>
+        </div>
+
+        <h3>13.2 Comando file - Identificación de Tipos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">file [archivo]</span></td>
+                <td>Determina el tipo de archivo</td>
+                <td><span class="code">$file script1</span></td>
+            </tr>
+        </table>
+
+        <div class="concept-box">
+            <h4>Tipos Comunes de Archivo:</h4>
+            <ul>
+                <li><strong>ASCII text:</strong> Archivo de texto plano</li>
+                <li><strong>Executable:</strong> Archivo ejecutable (script con #!/bin/bash)</li>
+                <li><strong>Directory:</strong> Directorio</li>
+                <li><strong>Symbolic link:</strong> Enlace simbólico</li>
+                <li><strong>tar archive:</strong> Archivo tar</li>
+                <li><strong>gzip compressed:</strong> Archivo comprimido con gzip</li>
+                <li><strong>compress'd data:</strong> Archivo comprimido con compress</li>
+                <li><strong>Zip archive:</strong> Archivo zip</li>
+            </ul>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplos de identificación de tipos:</h4>
+            <div class="example-output">$ file script1
+script1: Bourne-Again shell script text executable
+$ chmod u-x script1
+$ file script1
+script1: ASCII text
+$ file myscripts.tar
+myscripts.tar: tar archive
+$ file script1.gz
+script1.gz: gzip compressed data</div>
+        </div>
+
+        <h3>13.3 Comando tar - Crear Archivos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">tar -cvf archivo.tar archivos</span></td>
+                <td>Crea archivo tar (c=create, v=verbose, f=file)</td>
+                <td><span class="code">$tar -cvf myscripts.tar script*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -tvf archivo.tar</span></td>
+                <td>Lista contenido del tar (t=table/list)</td>
+                <td><span class="code">$tar -tvf myscripts.tar</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -xvf archivo.tar</span></td>
+                <td>Extrae contenido del tar (x=extract)</td>
+                <td><span class="code">$tar -xvf myscripts.tar</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -xvf archivo.tar -C /ruta</span></td>
+                <td>Extrae en directorio específico</td>
+                <td><span class="code">$tar -xvf myscripts.tar -C /tmp</span></td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <strong>Convención de nombres:</strong><br>
+            Los archivos tar tradicionalmente terminan en <span class="code">.tar</span> para identificarlos fácilmente, aunque no es obligatorio.
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo Completo con tar:</h4>
+            <div class="example-output"># Crear archivo tar con 5 scripts
+$ tar -cvf myscripts script[1-5]
+script1
+script2
+script3
+script4
+script5
+
+# Verificar tipo de archivo
+$ file myscripts
+myscripts: tar archive
+
+# Crear tar con todos los scripts
+$ tar -cvf myscripts.tar script*
+
+# Ver contenido sin extraer
+$ tar -tvf myscripts.tar
+-rwxr-xr-x user/group  245 2007-08-09 10:30 script1
+-rwxr-xr-x user/group  312 2007-08-09 10:35 script2
+...
+
+# Extraer en nuevo directorio
+$ mkdir dir.scripts
+$ cp myscripts.tar dir.scripts
+$ cd dir.scripts
+$ tar -xvf myscripts.tar
+script1
+script2
+...
+$ cat script1
+
+# Limpiar
+$ cd ..
+$ rm -r dir.scripts</div>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Nota Importante:</strong><br>
+            El comando <span class="code">tar</span> NO comprime archivos por sí solo, solo los empaqueta. Para comprimir, debe usarse en combinación con herramientas de compresión (ver Módulo 14).
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 14 ==================== -->
+        <h2>MÓDULO 14: Compresión y Descompresión de Archivos</h2>
+        
+        <h3>14.1 Compresión con compress</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">compress archivo</span></td>
+                <td>Comprime archivo (crea archivo.Z, elimina original)</td>
+                <td><span class="code">$compress script1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">uncompress archivo.Z</span></td>
+                <td>Descomprime archivo (restaura original, elimina .Z)</td>
+                <td><span class="code">$uncompress script1.Z</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">zcat archivo.Z</span></td>
+                <td>Muestra contenido sin descomprimir</td>
+                <td><span class="code">$zcat script1.Z</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo con compress:</h4>
+            <div class="example-output">$ ls -l script1
+-rwxr-xr-x  1 user group  532 Aug  9 10:30 script1
+
+$ compress script1
+$ ls -l script1*
+-rwxr-xr-x  1 user group  289 Aug  9 10:30 script1.Z
+
+$ file script1.Z
+script1.Z: compress'd data 16 bits
+
+$ zcat script1.Z
+#!/bin/bash
+...contenido del script...
+
+$ uncompress script1.Z
+$ ls -l script1*
+-rwxr-xr-x  1 user group  532 Aug  9 10:30 script1</div>
+        </div>
+
+        <h3>14.2 Compresión con gzip</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">gzip archivo</span></td>
+                <td>Comprime archivo (crea archivo.gz, elimina original)</td>
+                <td><span class="code">$gzip script1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">gzip -[1-9] archivo</span></td>
+                <td>Comprime con nivel específico (1=rápido/menos, 9=lento/más)</td>
+                <td><span class="code">$gzip -9 script1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">gunzip archivo.gz</span></td>
+                <td>Descomprime archivo (restaura original, elimina .gz)</td>
+                <td><span class="code">$gunzip script1.gz</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">gzcat archivo.gz</span></td>
+                <td>Muestra contenido sin descomprimir</td>
+                <td><span class="code">$gzcat script1.gz</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">gzip -d archivo.gz</span></td>
+                <td>Descomprime (equivalente a gunzip)</td>
+                <td><span class="code">$gzip -d script1.gz</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">gzip -k archivo</span></td>
+                <td>Comprime manteniendo archivo original</td>
+                <td><span class="code">$gzip -k script1</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo con gzip:</h4>
+            <div class="example-output">$ ls -l script1
+-rwxr-xr-x  1 user group  532 Aug  9 10:30 script1
+
+$ gzip script1
+$ ls -l script1*
+-rwxr-xr-x  1 user group  245 Aug  9 10:30 script1.gz
+
+$ file script1.gz
+script1.gz: gzip compressed data
+
+$ gzcat script1.gz
+#!/bin/bash
+...contenido del script...
+
+$ gunzip script1.gz
+$ ls -l script1*
+-rwxr-xr-x  1 user group  532 Aug  9 10:30 script1</div>
+        </div>
+
+        <h3>14.3 Comparación compress vs gzip</h3>
+        <div class="concept-box">
+            <table style="width:100%; margin-top:10px;">
+                <tr>
+                    <th>Característica</th>
+                    <th>compress</th>
+                    <th>gzip</th>
+                </tr>
+                <tr>
+                    <td>Extensión</td>
+                    <td>.Z</td>
+                    <td>.gz</td>
+                </tr>
+                <tr>
+                    <td>Compresión</td>
+                    <td>Menor ratio</td>
+                    <td>Mejor ratio</td>
+                </tr>
+                <tr>
+                    <td>Velocidad</td>
+                    <td>Más rápido</td>
+                    <td>Configurable (1-9)</td>
+                </tr>
+                <tr>
+                    <td>Compatibilidad</td>
+                    <td>Sistemas UNIX antiguos</td>
+                    <td>Estándar moderno</td>
+                </tr>
+                <tr>
+                    <td>Ver contenido</td>
+                    <td>zcat</td>
+                    <td>gzcat o zcat</td>
+                </tr>
+                <tr>
+                    <td>Descomprimir</td>
+                    <td>uncompress</td>
+                    <td>gunzip o gzip -d</td>
+                </tr>
+                <tr>
+                    <td>Uso recomendado</td>
+                    <td>Legado</td>
+                    <td>Preferido actualmente</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>14.4 Combinación: tar + gzip</h3>
+        <div class="concept-box">
+            <p><strong>Flujo común:</strong> Empaquetar con tar y luego comprimir con gzip</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">tar -cvf archivo.tar archivos</span><br><span class="code">gzip archivo.tar</span></td>
+                <td>Crear tar y comprimir en dos pasos</td>
+                <td><span class="code">$tar -cvf scripts.tar script*</span><br><span class="code">$gzip scripts.tar</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -czvf archivo.tar.gz archivos</span></td>
+                <td>Crear tar comprimido en un paso (z=gzip)</td>
+                <td><span class="code">$tar -czvf scripts.tar.gz script*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -xzvf archivo.tar.gz</span></td>
+                <td>Extraer tar comprimido</td>
+                <td><span class="code">$tar -xzvf scripts.tar.gz</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -tzvf archivo.tar.gz</span></td>
+                <td>Listar contenido de tar comprimido</td>
+                <td><span class="code">$tar -tzvf scripts.tar.gz</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo Completo:</h4>
+            <div class="example-output"># Método en dos pasos
+$ tar -cvf scripts.tar script*
+$ gzip scripts.tar
+$ ls -lh scripts.tar.gz
+
+# Método en un paso (preferido)
+$ tar -czvf scripts.tar.gz script*
+script1
+script2
+script3
+...
+
+# Ver contenido
+$ tar -tzvf scripts.tar.gz
+
+# Extraer
+$ tar -xzvf scripts.tar.gz
+
+# Descomprimir y extraer manualmente
+$ gunzip scripts.tar.gz
+$ tar -xvf scripts.tar</div>
+        </div>
+
+        <div class="note">
+            <strong>Extensiones comunes:</strong><br>
+            • <span class="code">.tar.gz</span> o <span class="code">.tgz</span> - Tar comprimido con gzip<br>
+            • <span class="code">.tar.Z</span> - Tar comprimido con compress<br>
+            • <span class="code">.tar.bz2</span> - Tar comprimido con bzip2 (mayor compresión)<br>
+            • <span class="code">.zip</span> - Archivo zip (compatible con Windows)
+        </div>
+
+        <h3>14.5 Compresión con zip (Opcional)</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">zip archivo.zip archivos</span></td>
+                <td>Crea archivo zip (compatible con Windows)</td>
+                <td><span class="code">$zip scripts.zip script*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">zip -r archivo.zip directorio</span></td>
+                <td>Comprime directorio recursivamente</td>
+                <td><span class="code">$zip -r project.zip proyecto/</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">unzip archivo.zip</span></td>
+                <td>Descomprime archivo zip</td>
+                <td><span class="code">$unzip scripts.zip</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">unzip -l archivo.zip</span></td>
+                <td>Lista contenido sin extraer</td>
+                <td><span class="code">$unzip -l scripts.zip</span></td>
+            </tr>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== MÓDULO 15 ==================== -->
+        <h2>MÓDULO 15: Conexiones Remotas y Transferencia de Archivos</h2>
+        
+        <h3>15.1 Sesiones de Login Remoto</h3>
+        <div class="concept-box">
+            <p><strong>Login remoto:</strong> Permite conectarse a otro sistema UNIX/Solaris desde una terminal local.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">rlogin [host]</span></td>
+                <td>Conexión remota a otro sistema (Remote Login)</td>
+                <td><span class="code">$rlogin 192.168.254.54</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">rlogin -l [usuario] [host]</span></td>
+                <td>Conexión con usuario específico</td>
+                <td><span class="code">$rlogin -l guest 192.168.254.54</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">telnet [host]</span></td>
+                <td>Conexión remota usando protocolo Telnet</td>
+                <td><span class="code">$telnet 192.168.254.54</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ssh [usuario]@[host]</span></td>
+                <td>Conexión remota segura (Secure Shell) - Recomendado</td>
+                <td><span class="code">$ssh guest@192.168.254.54</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">exit</span></td>
+                <td>Cierra sesión remota</td>
+                <td><span class="code">$exit</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo de Login Remoto:</h4>
+            <div class="example-output">$ rlogin 192.168.254.54
+Password: 123pass
+Last login: Thu Aug 2 10:30:15 from 192.168.254.53
+Sun Microsystems Inc.   SunOS 5.10      Generic January 2005
+$ ls -l
+# Aquí NO verá sus archivos, está en otro sistema
+$ pwd
+/export/home/guest
+$ exit
+Connection closed.</div>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Seguridad:</strong><br>
+            • <strong>rlogin y telnet</strong> envían contraseñas sin cifrar (NO recomendados)<br>
+            • <strong>ssh</strong> cifra toda la comunicación (RECOMENDADO para uso actual)<br>
+            • Muchos sistemas modernos tienen rlogin y telnet deshabilitados por seguridad
+        </div>
+
+        <h3>15.2 Sistemas de Archivos Montados (NFS)</h3>
+        <div class="concept-box">
+            <p><strong>NFS (Network File System):</strong> Permite montar sistemas de archivos remotos como si fueran locales.</p>
+            <ul>
+                <li>El administrador monta el sistema de archivos remoto</li>
+                <li>Los archivos remotos aparecen como parte del sistema local</li>
+                <li>Se puede trabajar con ellos usando comandos normales</li>
+            </ul>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo con Sistema de Archivos Montado:</h4>
+            <div class="example-output"># El administrador ha montado /Blade2 desde el servidor remoto
+$ cd /Blade2
+$ pwd
+/Blade2
+$ ls -l
+# Está listando archivos del sistema remoto (Blade2)
+
+$ mkdir 285               # Crea directorio en sistema remoto
+$ cd
+$ cp script* /Blade2/285  # Copia a sistema remoto
+$ ls -l /Blade2/285       # Verifica en sistema remoto
+
+# Copiar directorio completo
+$ cp -r tmp /Blade2/285
+$ ls -l /Blade2/285/tmp
+
+# Copiar desde sistema remoto al local
+$ rm script1
+$ cp /Blade2/285/script1 .
+$ ls -l script1
+
+# Limpiar
+$ rm -r /Blade2/285/tmp
+
+# Cuando se desmonta, los archivos ya no son accesibles
+# pero permanecen en el sistema remoto</div>
+        </div>
+
+        <h3>15.3 Transferencia de Archivos con FTP</h3>
+        <div class="concept-box">
+            <p><strong>FTP (File Transfer Protocol):</strong> Protocolo para transferir archivos entre sistemas (incluso heterogéneos: UNIX ↔ Windows)</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Comando FTP</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">ftp [host]</span></td>
+                <td>Inicia conexión FTP</td>
+                <td><span class="code">$ftp 192.168.254.54</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ls</span></td>
+                <td>Lista archivos en sistema remoto</td>
+                <td><span class="code">ftp> ls</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">cd [dir]</span></td>
+                <td>Cambia directorio en sistema remoto</td>
+                <td><span class="code">ftp> cd 285</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">lcd [dir]</span></td>
+                <td>Cambia directorio en sistema local</td>
+                <td><span class="code">ftp> lcd /tmp</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">pwd</span></td>
+                <td>Muestra directorio actual (remoto)</td>
+                <td><span class="code">ftp> pwd</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">mkdir [dir]</span></td>
+                <td>Crea directorio en sistema remoto</td>
+                <td><span class="code">ftp> mkdir 285</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">put [archivo]</span></td>
+                <td>Transfiere archivo local → remoto</td>
+                <td><span class="code">ftp> put script1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">get [archivo]</span></td>
+                <td>Transfiere archivo remoto → local</td>
+                <td><span class="code">ftp> get script1</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">mput [patrón]</span></td>
+                <td>Transfiere múltiples archivos local → remoto</td>
+                <td><span class="code">ftp> mput script3*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">mget [patrón]</span></td>
+                <td>Transfiere múltiples archivos remoto → local</td>
+                <td><span class="code">ftp> mget script*</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">binary</span></td>
+                <td>Modo binario (para archivos no texto)</td>
+                <td><span class="code">ftp> binary</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">ascii</span></td>
+                <td>Modo ASCII (para archivos de texto)</td>
+                <td><span class="code">ftp> ascii</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">bye</span> o <span class="code">quit</span></td>
+                <td>Cierra conexión FTP</td>
+                <td><span class="code">ftp> bye</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">help</span></td>
+                <td>Muestra ayuda de comandos FTP</td>
+                <td><span class="code">ftp> help</span></td>
+            </tr>
+        </table>
+
+        <h3>15.4 FTP: Solaris a Solaris</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Transferencia entre sistemas Solaris</h4>
+            <div class="example-output">$ ftp 192.168.254.54
+Connected to 192.168.254.54.
+220 blade2 FTP server ready.
+Name (192.168.254.54:roberto): guest
+331 Password required for guest.
+Password: 123pass
+230 User guest logged in.
+ftp> ls
+200 PORT command successful.
+150 Opening ASCII mode data connection.
+# Lista archivos del sistema remoto
+226 Transfer complete.
+
+ftp> mkdir 285
+257 "/export/home/guest/285" directory created.
+
+ftp> cd 285
+250 CWD command successful.
+
+ftp> put script1
+200 PORT command successful.
+150 Opening BINARY mode data connection for script1.
+226 Transfer complete.
+532 bytes sent in 0.01 seconds
+
+ftp> ls
+script1
+
+ftp> mput script3*
+mput script3? y
+200 PORT command successful.
+150 Opening BINARY mode data connection for script3.
+226 Transfer complete.
+mput script3a? y
+200 PORT command successful.
+150 Opening BINARY mode data connection for script3a.
+226 Transfer complete.
+
+ftp> ls
+script1
+script3
+script3a
+
+ftp> bye
+221 Goodbye.</div>
+        </div>
+
+        <h3>15.5 FTP: Windows a Solaris</h3>
+        <div class="practice-box">
+            <h4>📝 Ejemplo: Transferencia desde Windows</h4>
+            <div class="example-output"># En Windows (MS-DOS o PowerShell)
+C:\tmp> ftp 192.168.254.53
+Connected to 192.168.254.53.
+220 blade1 FTP server ready.
+User (192.168.254.53:(none)): roberto
+331 Password required for roberto.
+Password: ******
+230 User roberto logged in.
+
+ftp> ls
+# Ve archivos del usuario en sistema Solaris
+
+ftp> get script1
+200 PORT command successful.
+150 Opening BINARY mode data connection for script1.
+226 Transfer complete.
+532 bytes received in 0.15 seconds
+
+# Verificar en Windows Explorer: C:\tmp\script1
+
+ftp> mget script3*
+mget script3? y
+mget script3a? y
+
+# Transferir desde Windows a Solaris
+ftp> put script1
+200 PORT command successful.
+150 Opening BINARY mode data connection for script1.
+226 Transfer complete.
+
+ftp> bye
+221 Goodbye.
+
+# Verificar en Solaris
+$ ls -l script1</div>
+        </div>
+
+        <h3>15.6 Alternativas Modernas a FTP</h3>
+        <div class="concept-box">
+            <table style="width:100%; margin-top:10px;">
+                <tr>
+                    <th>Protocolo</th>
+                    <th>Comando</th>
+                    <th>Ventajas</th>
+                </tr>
+                <tr>
+                    <td><strong>SFTP</strong></td>
+                    <td><span class="code">sftp usuario@host</span></td>
+                    <td>FTP sobre SSH (cifrado), mismos comandos que FTP</td>
+                </tr>
+                <tr>
+                    <td><strong>SCP</strong></td>
+                    <td><span class="code">scp archivo usuario@host:/ruta</span></td>
+                    <td>Copia segura, simple y rápido</td>
+                </tr>
+                <tr>
+                    <td><strong>rsync</strong></td>
+                    <td><span class="code">rsync -avz archivos usuario@host:/ruta</span></td>
+                    <td>Sincronización eficiente, solo transfiere cambios</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>15.7 SCP - Copia Segura</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">scp archivo usuario@host:/ruta</span></td>
+                <td>Copia archivo local a remoto</td>
+                <td><span class="code">$scp script1 guest@192.168.254.54:/home/guest/</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">scp usuario@host:/ruta/archivo .</span></td>
+                <td>Copia archivo remoto a local</td>
+                <td><span class="code">$scp guest@192.168.254.54:/home/guest/script1 .</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">scp -r dir usuario@host:/ruta</span></td>
+                <td>Copia directorio recursivamente</td>
+                <td><span class="code">$scp -r proyecto/ user@host:/backup/</span></td>
+            </tr>
+        </table>
+
+        <div class="practice-box">
+            <h4>📝 Ejemplo con SCP:</h4>
+            <div class="example-output"># Copiar archivo al servidor remoto
+$ scp script1 guest@192.168.254.54:/home/guest/285/
+Password: 123pass
+script1          100%  532     0.5KB/s   00:01
+
+# Copiar desde servidor remoto
+$ scp guest@192.168.254.54:/home/guest/285/script3 .
+Password: 123pass
+script3          100%  412     0.4KB/s   00:01
+
+# Copiar directorio completo
+$ scp -r tmp/ guest@192.168.254.54:/home/guest/backup/
+Password: 123pass
+tmp/file1        100%  256     0.3KB/s   00:01
+tmp/file2        100%  512     0.5KB/s   00:01</div>
+        </div>
+
+        <div class="note">
+            <strong>Ventajas de SCP sobre FTP:</strong><br>
+            • Cifrado completo de la transferencia<br>
+            • Usa SSH (puerto 22) - generalmente disponible<br>
+            • Más simple: un solo comando para transferir<br>
+            • No requiere sesión interactiva<br>
+            • Puede usarse en scripts automatizados
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== RESUMEN COMANDOS 6-15 ==================== -->
+        <h2>RESUMEN DE COMANDOS POR CATEGORÍA (Módulos 6-15)</h2>
+
+        <h3>🔧 Shell y Metacaracteres</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">*</span></td>
+                <td>Comodín: coincide con cero o más caracteres</td>
+            </tr>
+            <tr>
+                <td><span class="code">?</span></td>
+                <td>Comodín: coincide con exactamente un carácter</td>
+            </tr>
+            <tr>
+                <td><span class="code">[abc]</span></td>
+                <td>Coincide con cualquier carácter dentro de los corchetes</td>
+            </tr>
+            <tr>
+                <td><span class="code">set</span></td>
+                <td>Muestra todas las variables del shell</td>
+            </tr>
+            <tr>
+                <td><span class="code">env</span></td>
+                <td>Muestra variables de entorno exportadas</td>
+            </tr>
+            <tr>
+                <td><span class="code">echo $VAR</span></td>
+                <td>Muestra valor de una variable</td>
+            </tr>
+            <tr>
+                <td><span class="code">export VAR</span></td>
+                <td>Exporta variable para subprocesos</td>
+            </tr>
+            <tr>
+                <td><span class="code">history</span></td>
+                <td>Muestra historial de comandos</td>
+            </tr>
+            <tr>
+                <td><span class="code">alias</span></td>
+                <td>Muestra o crea alias de comandos</td>
+            </tr>
+        </table>
+
+        <h3>🔒 Permisos de Archivos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">chmod u+x archivo</span></td>
+                <td>Agrega permiso de ejecución al usuario (modo simbólico)</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 755 archivo</span></td>
+                <td>Establece permisos rwxr-xr-x (modo numérico)</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 644 archivo</span></td>
+                <td>Establece permisos rw-r--r-- (común para archivos)</td>
+            </tr>
+            <tr>
+                <td><span class="code">umask</span></td>
+                <td>Muestra o establece permisos predeterminados</td>
+            </tr>
+        </table>
+
+        <h3>🔍 Búsqueda</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">grep "texto" archivo</span></td>
+                <td>Busca texto en archivo</td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -i "texto" archivo</span></td>
+                <td>Búsqueda sin distinguir mayúsculas</td>
+            </tr>
+            <tr>
+                <td><span class="code">grep -r "texto" directorio</span></td>
+                <td>Búsqueda recursiva en directorio</td>
+            </tr>
+            <tr>
+                <td><span class="code">find . -name "archivo"</span></td>
+                <td>Busca archivo por nombre</td>
+            </tr>
+            <tr>
+                <td><span class="code">find . -type f</span></td>
+                <td>Busca solo archivos regulares</td>
+            </tr>
+            <tr>
+                <td><span class="code">find . -inum 1032</span></td>
+                <td>Busca por número de i-nodo</td>
+            </tr>
+        </table>
+
+        <h3>⚙️ Control de Procesos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">ps</span></td>
+                <td>Muestra procesos del usuario actual</td>
+            </tr>
+            <tr>
+                <td><span class="code">ps -ef</span></td>
+                <td>Muestra todos los procesos del sistema</td>
+            </tr>
+            <tr>
+                <td><span class="code">prstat</span></td>
+                <td>Monitor interactivo de procesos</td>
+            </tr>
+            <tr>
+                <td><span class="code">comando &</span></td>
+                <td>Ejecuta comando en background</td>
+            </tr>
+            <tr>
+                <td><span class="code">jobs</span></td>
+                <td>Lista trabajos en background</td>
+            </tr>
+            <tr>
+                <td><span class="code">fg %1</span></td>
+                <td>Trae trabajo al foreground</td>
+            </tr>
+            <tr>
+                <td><span class="code">pgrep nombre</span></td>
+                <td>Busca procesos por nombre</td>
+            </tr>
+            <tr>
+                <td><span class="code">kill PID</span></td>
+                <td>Termina proceso por PID</td>
+            </tr>
+            <tr>
+                <td><span class="code">kill -9 PID</span></td>
+                <td>Fuerza terminación de proceso</td>
+            </tr>
+            <tr>
+                <td><span class="code">pkill nombre</span></td>
+                <td>Termina procesos por nombre</td>
+            </tr>
+        </table>
+
+        <h3>📅 Programación de Trabajos</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">at 12:00</span></td>
+                <td>Programa trabajo para hora específica</td>
+            </tr>
+            <tr>
+                <td><span class="code">at now + 30 minutes</span></td>
+                <td>Programa trabajo en 30 minutos</td>
+            </tr>
+            <tr>
+                <td><span class="code">atq</span></td>
+                <td>Lista trabajos programados</td>
+            </tr>
+            <tr>
+                <td><span class="code">atrm job_id</span></td>
+                <td>Elimina trabajo programado</td>
+            </tr>
+        </table>
+
+        <h3>📦 Archivado y Compresión</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">file archivo</span></td>
+                <td>Identifica tipo de archivo</td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -cvf archivo.tar archivos</span></td>
+                <td>Crea archivo tar</td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -xvf archivo.tar</span></td>
+                <td>Extrae archivo tar</td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -tvf archivo.tar</span></td>
+                <td>Lista contenido de tar</td>
+            </tr>
+            <tr>
+                <td><span class="code">gzip archivo</span></td>
+                <td>Comprime con gzip</td>
+            </tr>
+            <tr>
+                <td><span class="code">gunzip archivo.gz</span></td>
+                <td>Descomprime gzip</td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -czvf archivo.tar.gz archivos</span></td>
+                <td>Crea tar comprimido</td>
+            </tr>
+            <tr>
+                <td><span class="code">tar -xzvf archivo.tar.gz</span></td>
+                <td>Extrae tar comprimido</td>
+            </tr>
+            <tr>
+                <td><span class="code">compress archivo</span></td>
+                <td>Comprime con compress</td>
+            </tr>
+            <tr>
+                <td><span class="code">uncompress archivo.Z</span></td>
+                <td>Descomprime compress</td>
+            </tr>
+        </table>
+
+        <h3>🌐 Conexiones Remotas y Transferencias</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">rlogin host</span></td>
+                <td>Login remoto (inseguro)</td>
+            </tr>
+            <tr>
+                <td><span class="code">ssh usuario@host</span></td>
+                <td>Login remoto seguro</td>
+            </tr>
+            <tr>
+                <td><span class="code">ftp host</span></td>
+                <td>Inicia sesión FTP</td>
+            </tr>
+            <tr>
+                <td><span class="code">put archivo</span></td>
+                <td>Sube archivo (en FTP)</td>
+            </tr>
+            <tr>
+                <td><span class="code">get archivo</span></td>
+                <td>Descarga archivo (en FTP)</td>
+            </tr>
+            <tr>
+                <td><span class="code">scp archivo user@host:/ruta</span></td>
+                <td>Copia segura a sistema remoto</td>
+            </tr>
+            <tr>
+                <td><span class="code">sftp usuario@host</span></td>
+                <td>FTP seguro sobre SSH</td>
+            </tr>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- ==================== TABLAS DE REFERENCIA ==================== -->
+        <h2>TABLAS DE REFERENCIA RÁPIDA</h2>
+
+        <h3>🔤 Operadores de Comparación en Scripts</h3>
+        <table>
+            <tr>
+                <th style="width:25%">Cadenas</th>
+                <th style="width:25%">Números</th>
+                <th style="width:25%">Archivos</th>
+                <th style="width:25%">Lógicos</th>
+            </tr>
+            <tr>
+                <td><span class="code">=</span> igual</td>
+                <td><span class="code">-eq</span> igual</td>
+                <td><span class="code">-f</span> existe archivo</td>
+                <td><span class="code">-a</span> AND</td>
+            </tr>
+            <tr>
+                <td><span class="code">!=</span> diferente</td>
+                <td><span class="code">-ne</span> no igual</td>
+                <td><span class="code">-d</span> existe directorio</td>
+                <td><span class="code">-o</span> OR</td>
+            </tr>
+            <tr>
+                <td><span class="code">-z</span> vacío</td>
+                <td><span class="code">-lt</span> menor que</td>
+                <td><span class="code">-r</span> legible</td>
+                <td><span class="code">!</span> NOT</td>
+            </tr>
+            <tr>
+                <td><span class="code">-n</span> no vacío</td>
+                <td><span class="code">-gt</span> mayor que</td>
+                <td><span class="code">-w</span> escribible</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><span class="code">-le</span> menor o igual</td>
+                <td><span class="code">-x</span> ejecutable</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><span class="code">-ge</span> mayor o igual</td>
+                <td><span class="code">-s</span> tamaño > 0</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <h3>🔢 Tabla de Permisos (Modo Numérico)</h3>
+        <table>
+            <tr>
+                <th>Valor</th>
+                <th>Binario</th>
+                <th>Permisos</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>0</td>
+                <td>000</td>
+                <td>---</td>
+                <td>Sin permisos</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>001</td>
+                <td>--x</td>
+                <td>Solo ejecución</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>010</td>
+                <td>-w-</td>
+                <td>Solo escritura</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>011</td>
+                <td>-wx</td>
+                <td>Escritura y ejecución</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>100</td>
+                <td>r--</td>
+                <td>Solo lectura</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>101</td>
+                <td>r-x</td>
+                <td>Lectura y ejecución</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>110</td>
+                <td>rw-</td>
+                <td>Lectura y escritura</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>111</td>
+                <td>rwx</td>
+                <td>Todos los permisos</td>
+            </tr>
+        </table>
+
+        <h3>📝 Ejemplos de Permisos Comunes</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Resultado</th>
+                <th>Uso Típico</th>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 644</span></td>
+                <td>rw-r--r--</td>
+                <td>Archivos de texto, documentos</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 755</span></td>
+                <td>rwxr-xr-x</td>
+                <td>Scripts ejecutables, directorios públicos</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 700</span></td>
+                <td>rwx------</td>
+                <td>Archivos/directorios privados del usuario</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 600</span></td>
+                <td>rw-------</td>
+                <td>Archivos privados (configuraciones, claves SSH)</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 777</span></td>
+                <td>rwxrwxrwx</td>
+                <td>⚠️ Evitar - Todos tienen todos los permisos</td>
+            </tr>
+            <tr>
+                <td><span class="code">chmod 666</span></td>
+                <td>rw-rw-rw-</td>
+                <td>⚠️ Evitar - Todos pueden modificar</td>
+            </tr>
+        </table>
+
+        <!-- ==================== FOOTER ==================== -->
+        <div class="footer">
+            <p><strong>Instituto Tecnológico de Pachuca</strong></p>
+            <p>Academia de Ciencias Computacionales
+                </p>
+            <p>Programación de Sistemas Operativos</p>
+            <p>Versión 1.0 - Agosto 2007</p>
+        </div>
+
+        <h2>TIPS Y TRUCOS ÚTILES</h2>
+
+        <h3>💡 Atajos de Teclado Esenciales</h3>
+        <table>
+            <tr>
+                <th>Atajo</th>
+                <th>Función</th>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+C</span></td>
+                <td>Termina el proceso actual (señal INT)</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+Z</span></td>
+                <td>Suspende el proceso actual</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+D</span></td>
+                <td>Cierra sesión o envía EOF</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+L</span></td>
+                <td>Limpia la pantalla (equivalente a clear)</td>
+            </tr>
+            <tr>
+                <td><span class="code">↑ / ↓</span></td>
+                <td>Navega por el historial de comandos</td>
+            </tr>
+            <tr>
+                <td><span class="code">Tab</span></td>
+                <td>Autocompletado de comandos y archivos</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+A</span></td>
+                <td>Mueve cursor al inicio de la línea</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+E</span></td>
+                <td>Mueve cursor al final de la línea</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+U</span></td>
+                <td>Borra desde el cursor hasta el inicio</td>
+            </tr>
+            <tr>
+                <td><span class="code">Ctrl+K</span></td>
+                <td>Borra desde el cursor hasta el final</td>
+            </tr>
+        </table>
+
+        <h3>🔄 Redirecciones y Pipes</h3>
+        <table>
+            <tr>
+                <th>Símbolo</th>
+                <th>Función</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><span class="code">></span></td>
+                <td>Redirige salida (sobrescribe)</td>
+                <td><span class="code">ls > lista.txt</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">>></span></td>
+                <td>Redirige salida (agrega al final)</td>
+                <td><span class="code">date >> log.txt</span></td>
+            </tr>
+            <tr>
+                <td><span class="code"><</span></td>
+                <td>Redirige entrada</td>
+                <td><span class="code">sort < datos.txt</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">|</span></td>
+                <td>Conecta salida de un comando con entrada de otro</td>
+                <td><span class="code">ps -ef | grep java</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">2></span></td>
+                <td>Redirige errores</td>
+                <td><span class="code">comando 2> errores.txt</span></td>
+            </tr>
+            <tr>
+                <td><span class="code">&></span></td>
+                <td>Redirige salida y errores</td>
+                <td><span class="code">comando &> todo.txt</span></td>
+            </tr>
+        </table>
+
+        <h3>📋 Comandos de Visualización Rápida</h3>
+        <table>
+            <tr>
+                <th>Comando</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><span class="code">cat archivo</span></td>
+                <td>Muestra todo el contenido del archivo</td>
+            </tr>
+            <tr>
+                <td><span class="code">more archivo</span></td>
+                <td>Muestra contenido página por página</td>
+            </tr>
+            <tr>
+                <td><span class="code">less archivo</span></td>
+                <td>Similar a more pero con más funciones</td>
+            </tr>
+            <tr>
+                <td><span class="code">head -n archivo</span></td>
+                <td>Muestra las primeras n líneas</td>
+            </tr>
+            <tr>
+                <td><span class="code">tail -n archivo</span></td>
+                <td>Muestra las últimas n líneas</td>
+            </tr>
+            <tr>
+                <td><span class="code">tail -f archivo</span></td>
+                <td>Muestra nuevas líneas en tiempo real</td>
+            </tr>
+        </table>
+
+        <h3>🎯 Patrones Comunes de Uso</h3>
+        <div class="practice-box">
+            <h4>📝 Buscar y Procesar</h4>
+            <div class="example-output"># Buscar archivos grandes
+$ find /home -type f -size +100M
+
+# Buscar archivos modificados hoy
+$ find . -type f -mtime 0
+
+# Buscar y eliminar archivos temporales
+$ find /tmp -name "*.tmp" -mtime +7 -exec rm {} \;
+
+# Buscar texto en múltiples archivos
+$ grep -r "error" /var/log/
+
+# Contar líneas de código
+$ find . -name "*.java" -exec cat {} \; | wc -l
+
+# Listar procesos que consumen más CPU
+$ ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head -10</div>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Gestión de Espacio en Disco</h4>
+            <div class="example-output"># Ver espacio en disco
+$ df -h
+
+# Ver uso de directorio
+$ du -sh /home/usuario
+
+# Ver top 10 directorios más grandes
+$ du -h /home | sort -rh | head -10
+
+# Encontrar archivos duplicados por tamaño
+$ find . -type f -exec ls -l {} \; | sort -k5 -n
+
+# Limpiar espacio
+$ rm -rf /tmp/*
+$ find . -name "*.log" -size +100M -delete</div>
+        </div>
+
+        <div class="practice-box">
+            <h4>📝 Monitoreo del Sistema</h4>
+            <div class="example-output"># Ver información del sistema
+$ uname -a
+
+# Ver procesos en tiempo real
+$ prstat
+
+# Ver uso de memoria
+$ vmstat 1 5
+
+# Ver conexiones de red
+$ netstat -an
+
+# Ver servicios activos
+$ svcs -a
+
+# Verificar logs del sistema
+$ tail -f /var/adm/messages</div>
+        </div>
+
+        <h3>⚠️ Errores Comunes y Soluciones</h3>
+        <table>
+            <tr>
+                <th>Error</th>
+                <th>Causa</th>
+                <th>Solución</th>
+            </tr>
+            <tr>
+                <td>Permission denied</td>
+                <td>Sin permisos suficientes</td>
+                <td>Verificar permisos con <span class="code">ls -l</span><br>Usar <span class="code">chmod</span> o solicitar acceso</td>
+            </tr>
+            <tr>
+                <td>Command not found</td>
+                <td>Comando no existe o no está en PATH</td>
+                <td>Verificar PATH: <span class="code">echo $PATH</span><br>Usar ruta completa del comando</td>
+            </tr>
+            <tr>
+                <td>No such file or directory</td>
+                <td>Archivo/directorio no existe</td>
+                <td>Verificar nombre y ubicación<br>Usar <span class="code">ls</span> para confirmar</td>
+            </tr>
+            <tr>
+                <td>Directory not empty</td>
+                <td>Intentar eliminar directorio con contenido</td>
+                <td>Usar <span class="code">rm -r</span> en lugar de <span class="code">rmdir</span></td>
+            </tr>
+            <tr>
+                <td>Argument list too long</td>
+                <td>Demasiados archivos en comando</td>
+                <td>Usar <span class="code">find</span> con <span class="code">-exec</span><br>o dividir la operación</td>
+            </tr>
+        </table>
+
+        <h3>📚 Recursos de Aprendizaje</h3>
+        <div class="concept-box">
+            <h4>Documentación en el Sistema:</h4>
+            <ul>
+                <li><strong>man [comando]</strong> - Manual completo del comando</li>
+                <li><strong>man -k [palabra]</strong> - Buscar en todas las páginas del manual</li>
+                <li><strong>info [comando]</strong> - Documentación info (más detallada)</li>
+                <li><strong>[comando] --help</strong> - Ayuda rápida del comando</li>
+                <li><strong>apropos [palabra]</strong> - Buscar comandos relacionados</li>
+            </ul>
+        </div>
+
+        <h3>🔐 Mejores Prácticas de Seguridad</h3>
+        <div class="warning">
+            <strong>Recomendaciones Importantes:</strong><br><br>
+            
+            <strong>1. Permisos de Archivos:</strong><br>
+            • Nunca use <span class="code">chmod 777</span> - es un riesgo de seguridad<br>
+            • Archivos de configuración: <span class="code">chmod 600</span><br>
+            • Scripts ejecutables: <span class="code">chmod 755</span><br>
+            • Archivos de datos: <span class="code">chmod 644</span><br><br>
+            
+            <strong>2. Conexiones Remotas:</strong><br>
+            • Prefiera SSH sobre telnet o rlogin<br>
+            • Use autenticación con llaves SSH cuando sea posible<br>
+            • Nunca comparta contraseñas por medios inseguros<br>
+            • Cierre sesiones remotas al terminar<br><br>
+            
+            <strong>3. Gestión de Procesos:</strong><br>
+            • Use <span class="code">kill</span> antes de <span class="code">kill -9</span><br>
+            • Verifique el PID antes de terminar un proceso<br>
+            • No termine procesos del sistema sin conocimiento<br>
+            • Revise procesos sospechosos regularmente<br><br>
+            
+            <strong>4. Archivos y Directorios:</strong><br>
+            • Haga respaldos antes de eliminar archivos importantes<br>
+            • Use <span class="code">rm -i</span> para confirmación interactiva<br>
+            • Tenga cuidado con <span class="code">rm -rf</span><br>
+            • Verifique el directorio actual antes de operaciones masivas
+        </div>
+
+        <h3>🎓 Comandos para Práctica Diaria</h3>
+        <div class="practice-box">
+            <h4>📝 Rutina de Inicio de Sesión:</h4>
+            <div class="example-output"># 1. Verificar directorio actual
+$ pwd
+
+# 2. Ver archivos recientes
+$ ls -lt | head -10
+
+# 3. Verificar espacio en disco
+$ df -h
+
+# 4. Ver procesos propios
+$ ps -u $USER
+
+# 5. Revisar historial reciente
+$ history | tail -20
+
+# 6. Limpiar pantalla
+$ clear</div>
+        </div>
+
+        <h3>🔧 Personalización del Entorno</h3>
+        <div class="practice-box">
+            <h4>📝 Agregar a .bashrc o .profile:</h4>
+            <div class="example-output"># Alias útiles
+alias ll='ls -lh'
+alias la='ls -lha'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias h='history'
+alias c='clear'
+alias df='df -h'
+alias du='du -h'
+alias mkdir='mkdir -p'
+alias grep='grep --color=auto'
+
+# Variables de entorno
+export EDITOR=vi
+export HISTSIZE=10000
+export HISTFILESIZE=10000
+
+# Prompt personalizado
+export PS1='\u@\h:\w\$ '
+
+# Función útil
+function mcd() {
+    mkdir -p "$1"
+    cd "$1"
+}</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>GLOSARIO DE TÉRMINOS</h2>
+
+        <table>
+            <tr>
+                <th style="width:25%">Término</th>
+                <th>Definición</th>
+            </tr>
+            <tr>
+                <td><strong>Absolute Path</strong></td>
+                <td>Ruta completa desde el directorio raíz (/) hasta un archivo o directorio</td>
+            </tr>
+            <tr>
+                <td><strong>Alias</strong></td>
+                <td>Nombre alternativo para un comando o secuencia de comandos</td>
+            </tr>
+            <tr>
+                <td><strong>Archive</strong></td>
+                <td>Archivo que contiene múltiples archivos y directorios empaquetados</td>
+            </tr>
+            <tr>
+                <td><strong>Background</strong></td>
+                <td>Proceso que se ejecuta sin bloquear el terminal</td>
+            </tr>
+            <tr>
+                <td><strong>Bash</strong></td>
+                <td>Bourne Again Shell - intérprete de comandos mejorado</td>
+            </tr>
+            <tr>
+                <td><strong>Binary File</strong></td>
+                <td>Archivo ejecutable en código máquina</td>
+            </tr>
+            <tr>
+                <td><strong>Child Directory</strong></td>
+                <td>Subdirectorio contenido dentro de otro directorio</td>
+            </tr>
+            <tr>
+                <td><strong>Compression</strong></td>
+                <td>Proceso de reducir el tamaño de archivos</td>
+            </tr>
+            <tr>
+                <td><strong>Directory</strong></td>
+                <td>Contenedor que organiza archivos y otros directorios</td>
+            </tr>
+            <tr>
+                <td><strong>Environment Variable</strong></td>
+                <td>Variable del sistema que almacena configuraciones</td>
+            </tr>
+            <tr>
+                <td><strong>Foreground</strong></td>
+                <td>Proceso que se ejecuta bloqueando el terminal</td>
+            </tr>
+            <tr>
+                <td><strong>FTP</strong></td>
+                <td>File Transfer Protocol - protocolo para transferir archivos</td>
+            </tr>
+            <tr>
+                <td><strong>Hard Link</strong></td>
+                <td>Referencia directa al i-nodo de un archivo</td>
+            </tr>
+            <tr>
+                <td><strong>Home Directory</strong></td>
+                <td>Directorio personal del usuario (/export/home/usuario)</td>
+            </tr>
+            <tr>
+                <td><strong>i-node</strong></td>
+                <td>Estructura de datos que contiene metadatos de un archivo</td>
+            </tr>
+            <tr>
+                <td><strong>Job</strong></td>
+                <td>Comando o grupo de comandos ejecutándose en el shell</td>
+            </tr>
+            <tr>
+                <td><strong>Kernel</strong></td>
+                <td>Núcleo del sistema operativo que gestiona recursos</td>
+            </tr>
+            <tr>
+                <td><strong>Link Count</strong></td>
+                <td>Número de hard links que apuntan a un i-nodo</td>
+            </tr>
+            <tr>
+                <td><strong>Metacharacter</strong></td>
+                <td>Carácter especial que representa patrones (*, ?, [])</td>
+            </tr>
+            <tr>
+                <td><strong>NFS</strong></td>
+                <td>Network File System - sistema de archivos en red</td>
+            </tr>
+            <tr>
+                <td><strong>Parent Directory</strong></td>
+                <td>Directorio que contiene el directorio actual (..)</td>
+            </tr>
+            <tr>
+                <td><strong>PATH</strong></td>
+                <td>Variable que define dónde buscar comandos ejecutables</td>
+            </tr>
+            <tr>
+                <td><strong>Permission</strong></td>
+                <td>Derecho de acceso a archivo o directorio (rwx)</td>
+            </tr>
+            <tr>
+                <td><strong>PID</strong></td>
+                <td>Process ID - identificador único de un proceso</td>
+            </tr>
+            <tr>
+                <td><strong>Pipe</strong></td>
+                <td>Conexión entre la salida de un comando y la entrada de otro (|)</td>
+            </tr>
+            <tr>
+                <td><strong>PPID</strong></td>
+                <td>Parent Process ID - ID del proceso padre</td>
+            </tr>
+            <tr>
+                <td><strong>Process</strong></td>
+                <td>Programa en ejecución en el sistema</td>
+            </tr>
+            <tr>
+                <td><strong>Redirection</strong></td>
+                <td>Cambio del destino de entrada/salida de comandos (>, >>)</td>
+            </tr>
+            <tr>
+                <td><strong>Relative Path</strong></td>
+                <td>Ruta desde el directorio actual hasta un archivo o directorio</td>
+            </tr>
+            <tr>
+                <td><strong>Root</strong></td>
+                <td>Usuario administrador o directorio raíz del sistema (/)</td>
+            </tr>
+            <tr>
+                <td><strong>Script</strong></td>
+                <td>Archivo de texto con secuencia de comandos ejecutables</td>
+            </tr>
+            <tr>
+                <td><strong>Shell</strong></td>
+                <td>Intérprete de comandos que interactúa con el kernel</td>
+            </tr>
+            <tr>
+                <td><strong>Signal</strong></td>
+                <td>Mensaje enviado a un proceso para controlar su comportamiento</td>
+            </tr>
+            <tr>
+                <td><strong>Soft Link</strong></td>
+                <td>Enlace simbólico que apunta a otro archivo (symbolic link)</td>
+            </tr>
+            <tr>
+                <td><strong>SSH</strong></td>
+                <td>Secure Shell - protocolo seguro para conexiones remotas</td>
+            </tr>
+            <tr>
+                <td><strong>Tar</strong></td>
+                <td>Tape Archive - utilidad para empaquetar archivos</td>
+            </tr>
+            <tr>
+                <td><strong>Terminal</strong></td>
+                <td>Interfaz de línea de comandos</td>
+            </tr>
+            <tr>
+                <td><strong>umask</strong></td>
+                <td>Máscara que define permisos predeterminados</td>
+            </tr>
+            <tr>
+                <td><strong>Working Directory</strong></td>
+                <td>Directorio actual donde se encuentra el usuario</td>
+            </tr>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>EJERCICIOS DE AUTOEVALUACIÓN</h2>
+
+        <div class="concept-box">
+            <h3>Módulo 6: Shell</h3>
+            <ol>
+                <li>¿Qué hace el metacarácter * en el comando <span class="code">ls tmp*</span>?</li>
+                <li>¿Cuál es la diferencia entre <span class="code">?</span> y <span class="code">*</span>?</li>
+                <li>¿Cómo se visualiza el valor de la variable PATH?</li>
+                <li>¿Qué comando muestra el historial de comandos?</li>
+                <li>¿En qué archivo se deben agregar alias para que sean permanentes?</li>
+            </ol>
+        </div>
+
+        <div class="concept-box">
+            <h3>Módulo 7: Permisos</h3>
+            <ol>
+                <li>¿Qué significa <span class="code">rwxr-xr--</span>?</li>
+                <li>Convierta <span class="code">rw-r--r--</span> a modo numérico</li>
+                <li>¿Qué hace <span class="code">chmod 755 script.sh</span>?</li>
+                <li>¿Qué permiso necesita un directorio para poder acceder a él?</li>
+                <li>¿Qué hace el comando umask?</li>
+            </ol>
+        </div>
+
+        <div class="concept-box">
+            <h3>Módulo 9: Búsqueda</h3>
+            <ol>
+                <li>¿Cuál es la diferencia entre <span class="code">grep "texto"</span> y <span class="code">grep -i "texto"</span>?</li>
+                <li>¿Qué hace <span class="code">grep ^ERROR archivo</span>?</li>
+                <li>¿Cómo buscar todos los archivos .txt en el directorio actual?</li>
+                <li>¿Qué hace <span class="code">find . -type d</span>?</li>
+                <li>¿Cómo encontrar archivos mayores a 100MB?</li>
+            </ol>
+        </div>
+
+        <div class="concept-box">
+            <h3>Módulo 10: Procesos</h3>
+            <ol>
+                <li>¿Cuál es la diferencia entre <span class="code">ps</span> y <span class="code">ps -ef</span>?</li>
+                <li>¿Qué hace el símbolo <span class="code">&</span> al final de un comando?</li>
+                <li>¿Cuál es la diferencia entre <span class="code">kill</span> y <span class="code">kill -9</span>?</li>
+                <li>¿Qué comando se usa para traer un proceso al foreground?</li>
+                <li>¿Cómo buscar todos los procesos de Java en ejecución?</li>
+            </ol>
+        </div>
+
+        <div class="concept-box">
+            <h3>Módulos 13-14: Archivos y Compresión</h3>
+            <ol>
+                <li>¿Qué hace el comando <span class="code">tar -cvf archivo.tar directorio</span>?</li>
+                <li>¿Cuál es la diferencia entre <span class="code">gzip</span> y <span class="code">compress</span>?</li>
+                <li>¿Cómo crear un archivo tar comprimido en un solo paso?</li>
+                <li>¿Qué extensión tienen los archivos comprimidos con gzip?</li>
+                <li>¿Cómo ver el contenido de un archivo .tar.gz sin extraerlo?</li>
+            </ol>
+        </div>
+
+        <div class="concept-box">
+            <h3>Módulo 15: Conexiones Remotas</h3>
+            <ol>
+                <li>¿Por qué SSH es preferible a telnet?</li>
+                <li>¿Qué hace el comando <span class="code">scp archivo usuario@host:/ruta</span>?</li>
+                <li>¿Cuál es la diferencia entre <span class="code">put</span> y <span class="code">get</span> en FTP?</li>
+                <li>¿Qué es NFS y para qué se utiliza?</li>
+                <li>¿Cómo copiar un directorio completo a un sistema remoto con SCP?</li>
+            </ol>
+        </div>
+
+        <div class="note">
+            <strong>Nota:</strong> Las respuestas a estos ejercicios se encuentran implícitas en el contenido de cada módulo. Se recomienda revisar los ejemplos prácticos y las tablas de referencia para verificar las respuestas.
+        </div>
+
+    </div>
+
+    <script>
+        // Agregar comportamiento al botón de impresión
+        document.querySelector('.print-btn').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>
